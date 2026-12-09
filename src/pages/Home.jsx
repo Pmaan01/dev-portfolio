@@ -1,154 +1,190 @@
-import React from 'react';
-import './Home.css'; // Import the new Home.css file
+import React from "react";
+import "./Home.css";
+
+const skillGroups = [
+  {
+    title: "Frontend",
+    skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
+  },
+  {
+    title: "Backend",
+    skills: ["Node.js", "Express.js", "REST APIs", "Prisma", "C#", ".NET"],
+  },
+  {
+    title: "Data and cloud",
+    skills: ["PostgreSQL", "MongoDB", "SQL Server", "Redis", "Firebase", "Vercel", "Render"],
+  },
+  {
+    title: "Integrations and tools",
+    skills: ["Google Gemini", "Google Maps", "Twilio", "Stripe", "Git", "GitHub Actions", "Postman"],
+  },
+];
 
 export default function Home() {
   return (
-    <div className="home-container">
+    <main className="home-container">
       <div className="home-content">
-        {/* Hero Section */}
-        <div className="hero-section">
+        <section className="hero-section">
           <div className="hero-avatar">
-           <div className="hero-avatar">
-            <img src="/parveenmaan.jpg" alt="Parveen Maan" className="avatar-image" />
+            <img
+              src="/parveenmaan.jpg"
+              alt="Parveen Maan"
+              className="avatar-image"
+            />
           </div>
 
-            <h1 className="hero-title">
-              Hello, I'm <span className="hero-name">Parveen Maan</span> 👋
-            </h1>
-            <p className="hero-subtitle">Full-stack Developer | Problem Solver | Tech Enthusiast</p>
-            <p className="hero-description">Computer Systems Technology Student at Vancouver Community College</p>
-          </div>
-          
+          <h1 className="hero-title">
+            Hi, I&apos;m <span className="hero-name">Parveen Maan</span> 👋
+          </h1>
+          <p className="hero-subtitle">
+            Software Developer · Full-Stack Development · Product Builder
+          </p>
+          <p className="hero-description">
+            I build practical web applications by connecting thoughtful user
+            experiences with reliable backend services, APIs, and data.
+          </p>
+
           <div className="action-buttons">
-            <a href="mailto:maanparveen47@gmail.com" className="btn-primary">
-              <span style={{ marginRight: '0.5rem' }}>📧</span>
-              Get In Touch
+            <a href="/projects" className="btn-primary">
+              Explore Projects
             </a>
-          <a 
-            href="/ParveenMaan_Resume.pdf" 
-            className="cta-button" 
-            download="ParveenMaan_Resume.pdf"
-          >
-            <span style={{ marginRight: '0.5rem' }}>📄</span>
-            Download Resume
-          </a>
-
-
+            <a href="/ParveenMaan_Resume.pdf" className="btn-secondary" download>
+              Download Resume
+            </a>
+            <a
+              href="https://wishlet.app"
+              className="btn-secondary"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit Wishlet
+            </a>
           </div>
 
           <div className="contact-info">
-            <div className="contact-item">
-              <span>📍</span>
-              <span>Vancouver, BC</span>
-            </div>
-            <div className="contact-item">
-              <span>📞</span>
-              <span>(778) 387-3242</span>
-            </div>
+            <a
+              className="contact-item"
+              href="https://github.com/Pmaan01"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              className="contact-item"
+              href="https://www.linkedin.com/in/parveenmaan/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a className="contact-item" href="mailto:maanparveen47@gmail.com">
+              Email
+            </a>
           </div>
-        </div>
+        </section>
 
-        {/* Quick Stats */}
-        <div className="stats-grid">
-          <div className="stat-card">
-            <div className="stat-icon">💻</div>
-            <h3 className="stat-number">2+ Years</h3>
-            <p className="stat-label">Coding Experience</p>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon">🌐</div>
-            <h3 className="stat-number">2 Projects</h3>
-            <p className="stat-label">Full-Stack Apps</p>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon">🗄️</div>
-            <h3 className="stat-number">Multiple</h3>
-            <p className="stat-label">Tech Stacks</p>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon">📱</div>
-            <h3 className="stat-number">Current</h3>
-            <p className="stat-label">QA Specialist</p>
-          </div>
-        </div>
+        <section className="stats-grid" aria-label="Professional focus">
+          <article className="stat-card">
+            <div className="stat-icon" aria-hidden="true">✨</div>
+            <h2 className="stat-number">Wishlet</h2>
+            <p className="stat-label">Building a digital wishes and surprises platform</p>
+          </article>
+          <article className="stat-card">
+            <div className="stat-icon" aria-hidden="true">🏙️</div>
+            <h2 className="stat-number">SmartCity</h2>
+            <p className="stat-label">AI-assisted civic engagement application</p>
+          </article>
+          <article className="stat-card">
+            <div className="stat-icon" aria-hidden="true">🗺️</div>
+            <h2 className="stat-number">Parkify</h2>
+            <p className="stat-label">Map-based parking and community reporting</p>
+          </article>
+        </section>
 
-        {/* About Section */}
-        <div className="about-section">
+        <section className="about-section">
           <h2 className="about-title">About Me</h2>
           <div className="about-grid">
             <div>
               <p className="about-text">
-                I'm a motivated Computer Systems Technology student with hands-on experience in full-stack development and software testing. I'm passionate about building meaningful technology solutions that solve real-world problems.
+                I enjoy turning ideas into useful software. My project work
+                spans full-stack web development, desktop applications,
+                database design, API integrations, authentication, and
+                deployment.
               </p>
               <p className="about-text">
-                Currently working as an Operations & QA Specialist while completing my diploma, I bring a unique blend of technical skills and practical experience to every project I work on.
+                I completed a Software Developer Internship at Kordova Tek
+                from May to October 2026. I studied Computer Systems
+                Technology at Vancouver Community College and continue to
+                strengthen my engineering skills through hands-on projects.
               </p>
             </div>
             <div>
-              <h3 className="about-focus-title">Current Focus:</h3>
+              <h3 className="about-focus-title">What I focus on</h3>
               <ul className="about-list">
-                <li>Completing Computer Systems Technology Diploma (Dec 2025)</li>
-                <li>Building full-stack applications with React & Node.js</li>
-                <li>Quality assurance in tech environments</li>
-                <li>Exploring cloud computing and mobile development</li>
+                <li>Building responsive, user-focused applications</li>
+                <li>Designing backend APIs and data flows</li>
+                <li>Integrating cloud services and third-party APIs</li>
+                <li>Writing maintainable code and improving reliability</li>
+                <li>Learning through testing, debugging, and iteration</li>
               </ul>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Featured Skills */}
-        <div className="skills-section">
+        <section className="skills-section">
           <h2 className="skills-title">Technical Skills</h2>
           <div className="skills-grid">
-            <div className="skills-category">
-              <h3 className="skills-category-title">Frontend</h3>
-              <div className="skills-tags">
-                {["React", "JavaScript", "HTML", "CSS", "Responsive Web Design"].map((skill, index) => (
-                  <span key={index} className="skill-tag">
-                    {skill}
-                  </span>
-                ))}
+            {skillGroups.map((group) => (
+              <div className="skills-category" key={group.title}>
+                <h3 className="skills-category-title">{group.title}</h3>
+                <div className="skills-tags">
+                  {group.skills.map((skill) => (
+                    <span className="skill-tag" key={skill}>
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-            <div className="skills-category">
-              <h3 className="skills-category-title">Backend</h3>
-              <div className="skills-tags">
-                {["Node.js", "Express.js", "RESTful APIs", "C#", ".NET Framework"].map((skill, index) => (
-                  <span key={index} className="skill-tag">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="skills-category">
-              <h3 className="skills-category-title">Database & Tools</h3>
-              <div className="skills-tags">
-                {["MongoDB", "SQL", "GitHub", "Visual Studio", "Git", "Python"].map((skill, index) => (
-                  <span key={index} className="skill-tag">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* Quick Links */}
-        <div className="connect-section">
-          <h3 className="connect-title">Connect With Me</h3>
+        <section className="connect-section">
+          <h2 className="connect-title">Let&apos;s Connect</h2>
+          <p className="hero-description">
+            Interested in software development, product engineering, or
+            collaborating on practical technology projects?
+          </p>
           <div className="social-links">
-            <a href="https://github.com/Pmaan01" className="social-link social-github">
-              <span>📁</span>
+            <a
+              href="https://github.com/Pmaan01"
+              className="social-link social-github"
+              aria-label="GitHub"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GH
             </a>
-            <a href="https://www.linkedin.com/in/parveenmaan/" className="social-link social-linkedin">
-              <span>💼</span>
+            <a
+              href="https://www.linkedin.com/in/parveenmaan/"
+              className="social-link social-linkedin"
+              aria-label="LinkedIn"
+              target="_blank"
+              rel="noreferrer"
+            >
+              in
             </a>
-            <a href="mailto:maanparveen47@gmail.com" className="social-link social-email">
-              <span>📧</span>
+            <a
+              href="mailto:maanparveen47@gmail.com"
+              className="social-link social-email"
+              aria-label="Email"
+            >
+              @
             </a>
           </div>
-        </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
