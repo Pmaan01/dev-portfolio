@@ -1,70 +1,81 @@
-# Getting Started with Create React App
+# Parveen Maan — Developer Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio built with React to showcase software projects, technical skills, professional experience, and ways to connect.
 
-## Available Scripts
+## Live product and selected work
 
-In the project directory, you can run:
+| Project | Overview | Link |
+|---|---|---|
+| **Wishlet** | Personalized wishes and surprise experiences. The source repository is private; the product is public. | [wishlet.app](https://wishlet.app) |
+| **SmartCity Service Platform** | Civic issue reporting with AI-assisted categorization, maps, and notifications. | [Repository](https://github.com/Pmaan01/SmartCityApp) |
+| **Parkify** | Map-based parking discovery and crowdsourced availability reporting. | [Repository](https://github.com/Pmaan01/Parkify-Web-App) |
+| **GuessMate** | C# / WPF image guessing desktop game with SQL Server data storage. | [Repository](https://github.com/Pmaan01/GuessMate) |
 
-### `npm start`
+## Portfolio pages
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Home:** Introduction, technical focus, and contact links.
+- **Projects:** Selected projects, implementation highlights, and technology stacks.
+- **Resume:** Experience, education, skills, and project work.
+- **Contact:** Contact information and message form.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technology
 
-### `npm test`
+- React 18
+- JavaScript
+- React Router
+- CSS
+- Create React App toolchain
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run locally
 
-### `npm run build`
+### Requirements
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js
+- npm
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Install
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/Pmaan01/dev-portfolio.git
+cd dev-portfolio
+npm install
+```
 
-### `npm run eject`
+### Start the development server
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Open [http://localhost:3000](http://localhost:3000).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Run tests
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm test
+```
 
-## Learn More
+### Create a production build
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm run build
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The optimized static build is generated in the `build/` directory.
 
-### Code Splitting
+## Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The application can be deployed to a static hosting provider that supports React single-page applications. Configure route fallback behaviour so direct visits to `/projects`, `/resume`, and `/contact` serve the React application.
 
-### Analyzing the Bundle Size
+## Notes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Wishlet is linked as a public product; its source repository is private.
+- The downloadable resume PDF in `public/ParveenMaan_Resume.pdf` should be replaced whenever the source resume changes.
+- Never commit API credentials or private configuration values.
 
-### Making a Progressive Web App
+## Contact
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- GitHub: [Pmaan01](https://github.com/Pmaan01)
+- LinkedIn: [Parveen Maan](https://www.linkedin.com/in/parveenmaan/)
+- Email: [maanparveen47@gmail.com](mailto:maanparveen47@gmail.com)
+- Wishlet: [wishlet.app](https://wishlet.app)
