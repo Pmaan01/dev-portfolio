@@ -39,9 +39,9 @@ export default function Navbar() {
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           >
             <span className={`hamburger-icon ${isOpen ? "open" : ""}`}>
-              <span className="hamburger-line hamburger-line-top"><span /></span>
-              <span className="hamburger-line hamburger-line-middle"><span /></span>
-              <span className="hamburger-line hamburger-line-bottom"><span /></span>
+              <span className="hamburger-line hamburger-line-top"><div /></span>
+              <span className="hamburger-line hamburger-line-middle"><div /></span>
+              <span className="hamburger-line hamburger-line-bottom"><div /></span>
             </span>
           </button>
         </div>
