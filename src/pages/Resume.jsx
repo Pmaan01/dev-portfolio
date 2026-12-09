@@ -108,7 +108,7 @@ export default function Resume() {
           <div className="contact-info">
             <div className="contact-item">
               <span aria-hidden="true">📍</span>
-              Langley, BC
+              British Columbia, Canada
             </div>
             <div className="contact-item">
               <span aria-hidden="true">📧</span>
