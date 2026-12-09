@@ -91,14 +91,7 @@ export default function Resume() {
           <p className="resume-subtitle">
             Software Developer · Full-Stack Development
           </p>
-          <a
-            href="/ParveenMaan_Resume.pdf"
-            className="cta-button"
-            download="ParveenMaan_Resume.pdf"
-          >
-            <span aria-hidden="true" style={{ marginRight: "0.5rem" }}>📄</span>
-            Download Resume PDF
-          </a>
+
         </header>
 
         <section className="profile-card">
