@@ -1,32 +1,27 @@
 import { useState } from "react";
-import './Navbar.css'; 
+import "./Navbar.css";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main navigation">
       <div className="navbar-container">
         <div className="navbar-content">
-          {/* Logo/Brand */}
-        <div className="navbar-logo">
-  <a href="/" className="navbar-brand">
-    <img 
-      src="/favicon.png" 
-      alt="Portfolio Logo" 
-      className="navbar-logo-image" 
-      style={{ width: '32px', height: '32px', marginRight: '8px' }} 
-    />
-    Portfolio
-  </a>
-</div>
+          <div className="navbar-logo">
+            <a href="/" className="navbar-brand">
+              <img
+                src="/favicon.png"
+                alt=""
+                className="navbar-logo-image"
+                style={{ width: "32px", height: "32px", marginRight: "8px" }}
+              />
+              Parveen Maan
+            </a>
+          </div>
 
-
-          {/* Desktop Navigation */}
           <div className="navbar-desktop">
             <div className="navbar-desktop-links">
               <NavLink href="/" text="Home" />
@@ -36,61 +31,46 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Mobile menu button */}
-          <div>
-            <button
-              onClick={toggleMenu}
-              className="mobile-menu-button"
-              aria-expanded={isOpen}
-            >
-              <span className="sr-only">Open main menu</span>
-              <div className={`hamburger-icon ${isOpen ? 'open' : ''}`}>
-                <span className="hamburger-line hamburger-line-top">
-                  <div></div>
-                </span>
-                <span className="hamburger-line hamburger-line-middle">
-                  <div></div>
-                </span>
-                <span className="hamburger-line hamburger-line-bottom">
-                  <div></div>
-                </span>
-              </div>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            className="mobile-menu-button"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            <span className={`hamburger-icon ${isOpen ? "open" : ""}`}>
+              <span className="hamburger-line hamburger-line-top"><span /></span>
+              <span className="hamburger-line hamburger-line-middle"><span /></span>
+              <span className="hamburger-line hamburger-line-bottom"><span /></span>
+            </span>
+          </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Menu */}
-      <div className={`mobile-menu ${isOpen ? 'open' : 'closed'}`}>
+      <div className={`mobile-menu ${isOpen ? "open" : "closed"}`}>
         <div className="mobile-menu-content">
-          <MobileNavLink href="/" text="Home" onClick={() => setIsOpen(false)} />
-          <MobileNavLink href="/projects" text="Projects" onClick={() => setIsOpen(false)} />
-          <MobileNavLink href="/resume" text="Resume" onClick={() => setIsOpen(false)} />
-          <MobileNavLink href="/contact" text="Contact" onClick={() => setIsOpen(false)} />
+          <MobileNavLink href="/" text="Home" onClick={closeMenu} />
+          <MobileNavLink href="/projects" text="Projects" onClick={closeMenu} />
+          <MobileNavLink href="/resume" text="Resume" onClick={closeMenu} />
+          <MobileNavLink href="/contact" text="Contact" onClick={closeMenu} />
         </div>
       </div>
     </nav>
   );
 }
 
-// Desktop Navigation Link Component
 function NavLink({ href, text }) {
   return (
     <a href={href} className="nav-link">
       {text}
-      <span className="nav-link-underline"></span>
+      <span className="nav-link-underline" />
     </a>
   );
 }
 
-// Mobile Navigation Link Component
 function MobileNavLink({ href, text, onClick }) {
   return (
-    <a
-      href={href}
-      onClick={onClick}
-      className="mobile-nav-link"
-    >
+    <a href={href} onClick={onClick} className="mobile-nav-link">
       {text}
     </a>
   );
