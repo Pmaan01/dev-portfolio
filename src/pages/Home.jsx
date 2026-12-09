@@ -48,8 +48,8 @@ export default function Home() {
             <a href="/projects" className="btn-primary">
               Explore Projects
             </a>
-            <a href="/ParveenMaan_Resume.pdf" className="btn-secondary" download>
-              Download Resume
+            <a href="/resume" className="btn-secondary">
+              View Experience
             </a>
             <a
               href="https://wishlet.app"
