@@ -33,6 +33,7 @@ export default function Resume() {
       "RESTful APIs",
       "PostgreSQL (Neon)",
       "Prisma ORM",
+      "Redis (Upstash)",
       "SQL",
       "MongoDB",
     ],
@@ -46,14 +47,13 @@ export default function Resume() {
       "Twilio",
       "Nodemailer",
     ],
+    Languages: ["TypeScript", "JavaScript", "C#", "Python", "SQL"],
     "Tools & Platforms": [
       "Git",
       "GitHub",
       "Vercel",
       "Visual Studio",
-      "C#",
       ".NET Framework",
-      "Python",
     ],
     "Soft Skills": [
       "Team Collaboration",
@@ -262,29 +262,6 @@ export default function Resume() {
         </div>
         </Reveal>
 
-        {/* Project-Based Experience */}
-        <Reveal>
-        <div className="resume-section">
-          <h2 className="section-title">
-            <span>Builds</span>
-            Project-Based Experience
-          </h2>
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className={`experience-item ${index !== projects.length - 1 ? "bordered" : ""}`}
-            >
-              <div className="experience-header">
-                <h3>{project.title}</h3>
-                <span className="period">{project.period}</span>
-              </div>
-              <p className="tech-stack">{project.tech}</p>
-              <p className="description">{project.description}</p>
-            </div>
-          ))}
-        </div>
-        </Reveal>
-
         {/* Work Experience */}
         <Reveal>
         <div className="resume-section">
@@ -316,6 +293,29 @@ export default function Resume() {
         </div>
         </Reveal>
 
+        {/* Project-Based Experience */}
+        <Reveal>
+        <div className="resume-section">
+          <h2 className="section-title">
+            <span>Builds</span>
+            Project-Based Experience
+          </h2>
+          {projects.map((project, index) => (
+            <div
+              key={index}
+              className={`experience-item ${index !== projects.length - 1 ? "bordered" : ""}`}
+            >
+              <div className="experience-header">
+                <h3>{project.title}</h3>
+                <span className="period">{project.period}</span>
+              </div>
+              <p className="tech-stack">{project.tech}</p>
+              <p className="description">{project.description}</p>
+            </div>
+          ))}
+        </div>
+        </Reveal>
+
         {/* Education */}
         <Reveal>
         <div className="resume-section">
@@ -326,7 +326,7 @@ export default function Resume() {
           <div className="education-item">
             <div className="experience-header">
               <div className="job-info">
-                <h3>Diploma: Computer System Technology</h3>
+                <h3>Diploma: Computer Systems Technology</h3>
                 <p className="company">
                   Vancouver Community College - Vancouver, BC
                 </p>

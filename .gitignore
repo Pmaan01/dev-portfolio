@@ -21,3 +21,8 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# large/unused raw media not referenced by the site (GitHub rejects files over 100MB)
+public/*.mp4
+public/*.mov
+public/Screenshot*.png

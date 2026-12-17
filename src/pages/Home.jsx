@@ -19,8 +19,12 @@ const skillCategories = [
     items: ["NextAuth.js", "Google OAuth", "Firebase", "Google Gemini", "Google Maps API", "Twilio"],
   },
   {
+    name: "Languages",
+    items: ["TypeScript", "JavaScript", "C#", "Python", "SQL"],
+  },
+  {
     name: "Tools & Platforms",
-    items: ["Git", "GitHub", "Vercel", "Visual Studio", "C#", "Python"],
+    items: ["Git", "GitHub", "Vercel", "Visual Studio"],
   },
 ];
 
@@ -48,6 +52,10 @@ export default function Home() {
                 className="hero-avatar-badge"
               />
               <span className="eyebrow">Full-Stack Developer · Vancouver, BC</span>
+              <span className="open-to-work-badge">
+                <span className="open-to-work-dot" />
+                Open to Work
+              </span>
             </motion.div>
 
             <motion.h1
@@ -75,7 +83,9 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
               <p className="hero-subtitle">
-                Building thoughtful, full-stack web applications.
+                Junior Full-Stack Developer building with Next.js, React and
+                TypeScript — creator of Wishlet, Software Developer Intern at
+                Kordova Tek.
               </p>
               <p className="hero-description">
                 Computer Systems Technology Graduate, Vancouver Community
@@ -108,10 +118,10 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.35 }}
             >
               {[
-                { number: "2+ Years", label: "Coding Experience" },
-                { number: "4 Projects", label: "Full-Stack Apps" },
-                { number: "Multiple", label: "Tech Stacks" },
-                { number: "Dev & Support", label: "Internship Roles" },
+                { number: "2026", label: "Software Developer Intern" },
+                { number: "1", label: "Live Product Shipped" },
+                { number: "4", label: "Portfolio Projects" },
+                { number: "Next.js · React · TS", label: "Core Stack" },
               ].map((stat) => (
                 <div className="hero-stat" key={stat.label}>
                   <span className="hero-stat-number">{stat.number}</span>
@@ -137,25 +147,29 @@ export default function Home() {
             <div className="about-grid">
               <div>
                 <p className="about-text">
-                  I'm a Computer Systems Technology graduate with hands-on
-                  experience in full-stack development, technical support, and
-                  software testing. I'm passionate about building meaningful
-                  technology solutions that solve real-world problems.
+                  I'm a Junior Full-Stack Developer based in Vancouver, BC,
+                  and a Computer Systems Technology graduate from Vancouver
+                  Community College. In 2026 I worked at Kordova Tek as a
+                  Software Developer Intern (Next.js, React, TypeScript,
+                  PostgreSQL, Prisma) and in technical support, so I build
+                  with both the code and the customer in mind.
                 </p>
                 <p className="about-text">
-                  Through internship and operational roles, I've worked across
-                  the full stack &mdash; from building features with Next.js and
-                  React to integrating databases, auth, and third-party APIs
-                  &mdash; bringing a unique blend of technical skill and
-                  practical experience to every project I work on.
+                  I'm also building Wishlet, a live product for scheduled
+                  digital surprise cards with sharing links and QR codes.
+                  I'm looking for a junior full-stack or technical support
+                  role where I can keep shipping and learning.
                 </p>
               </div>
               <div>
                 <h3 className="about-focus-title">Current Focus</h3>
                 <ul className="about-list">
+                  <li>
+                    Building Wishlet (live at wishlet.app) and applying for
+                    junior full-stack / technical support roles
+                  </li>
                   <li>Computer Systems Technology Diploma (Graduated Dec 2025)</li>
                   <li>Building full-stack applications with Next.js &amp; React</li>
-                  <li>Integrating AI, auth, and third-party APIs</li>
                   <li>Growing technical support and QA experience</li>
                 </ul>
               </div>

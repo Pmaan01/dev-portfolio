@@ -32,54 +32,12 @@ export default function Projects() {
         "Configured Android Trusted Web Activity (TWA) support alongside the Next.js web app",
         "Set up CI with GitHub Actions running lint, type-check, and build on every pull request",
       ],
-      github: "https://github.com/Pmaan01/B-dayApp",
+      github: null,
       demo: "https://wishlet.app",
-      period: "Ongoing",
+      period: "2026 – Present",
       featured: true,
-    },
-    {
-      title: "Parkify",
-      subtitle: "Smart City Parking Availability App",
-      description:
-        "A full-stack web application that predicts and displays real-time parking availability using user-reported data and external APIs. Helps drivers locate free and paid parking spots across major city areas.",
-      tech: [
-        "React.js",
-        "Node.js",
-        "MongoDB",
-        "Express.js",
-        "Google Maps API",
-        "Vercel",
-        "Render",
-      ],
-      highlights: [
-        "Interactive map with React Leaflet displaying dynamic parking spot markers",
-        "Integrated Google Maps API for navigation with return confirmation",
-        "Crowdsourcing feedback system with reward points for user engagement",
-        "Unified paid (API) and free (MongoDB) parking data into single schema",
-        "Deployed frontend on Vercel and backend API on Render for seamless integration",
-      ],
-      github: "https://github.com/Pmaan01/Parkify-Web-App.git",
-      demo: "https://parkify-web-app-xi.vercel.app/",
-      period: "May 2025 – June 2025",
-      featured: true,
-    },
-    {
-      title: "GuessMate",
-      subtitle: "Interactive Image Guessing Game",
-      description:
-        "An interactive desktop game challenging users to identify correct images from shuffled sets within limited attempts. Built with object-oriented programming principles and SQL database integration for high scores.",
-      tech: ["C# .NET", "SQL", "WPF", "Visual Studio", "GitHub Actions"],
-      highlights: [
-        "Built interactive user experience with real-time feedback and engagement",
-        "Integrated SQL database for data persistence, mirroring eCommerce customer tracking",
-        "Set up GitHub Actions for automated testing and deployment workflows",
-        "Applied clean architecture and OOP best practices for maintainable code",
-        "Implemented game logic with limited attempts and scoring system",
-      ],
-      github: "https://github.com/Pmaan01/GuessMate.git",
-      demo: null,
-      period: "Sep 2024 - Dec 2024",
-      featured: false,
+      image: "/wishlet-preview.png",
+      stats: [{ label: "Personal Project", sub: "Solo Build" }],
     },
     {
       title: "SmartCity Service Platform",
@@ -110,8 +68,56 @@ export default function Projects() {
       ],
       github: "https://github.com/Pmaan01/SmartCityApp",
       demo: null,
-      period: "Personal Project",
+      period: "2025",
       featured: false,
+      stats: [{ label: "Personal Project", sub: "Solo Build" }],
+    },
+    {
+      title: "Parkify",
+      subtitle: "Smart City Parking Availability App",
+      description:
+        "A full-stack web application that predicts and displays real-time parking availability using user-reported data and external APIs. Helps drivers locate free and paid parking spots across major city areas.",
+      tech: [
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "Express.js",
+        "Google Maps API",
+        "Vercel",
+        "Render",
+      ],
+      highlights: [
+        "Interactive map with React Leaflet displaying dynamic parking spot markers",
+        "Integrated Google Maps API for navigation with return confirmation",
+        "Crowdsourcing feedback system with reward points for user engagement",
+        "Unified paid (API) and free (MongoDB) parking data into single schema",
+        "Deployed frontend on Vercel and backend API on Render for seamless integration",
+      ],
+      github: "https://github.com/Pmaan01/Parkify-Web-App",
+      demo: "https://parkify-web-app-xi.vercel.app/",
+      period: "May 2025 – June 2025",
+      featured: false,
+      image: "/parkify-preview.png",
+      stats: [{ label: "Full-Stack", sub: "Web + API" }],
+    },
+    {
+      title: "GuessMate",
+      subtitle: "Interactive Image Guessing Game",
+      description:
+        "An interactive desktop game challenging users to identify correct images from shuffled sets within limited attempts. Built with object-oriented programming principles and SQL database integration for high scores.",
+      tech: ["C# .NET", "SQL", "WPF", "Visual Studio", "GitHub Actions"],
+      highlights: [
+        "Built interactive user experience with real-time feedback and engagement",
+        "Score tracking and leaderboard, themed rounds, hints and attempt limits",
+        "Set up GitHub Actions for automated testing and deployment workflows",
+        "Applied clean architecture and OOP best practices for maintainable code",
+        "Implemented game logic with limited attempts and scoring system",
+      ],
+      github: "https://github.com/Pmaan01/GuessMate",
+      demo: null,
+      period: "Sep 2024 - Dec 2024",
+      featured: false,
+      stats: [{ label: "Desktop App", sub: "C# · WPF · SQLite" }],
     },
   ];
 
@@ -149,6 +155,16 @@ export default function Projects() {
                 </div>
               )}
 
+              {project.image && (
+                <div className="project-image-wrap">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    className="project-image"
+                  />
+                </div>
+              )}
+
               <div className="project-content">
                 <div className="project-header">
                   <div className="project-info">
@@ -160,14 +176,23 @@ export default function Projects() {
                   </div>
 
                   <div className="project-links">
-                    <a
-                      href={project.github}
-                      className="project-link github-link"
-                    >
-                      GitHub
-                    </a>
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        className="project-link github-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub
+                      </a>
+                    )}
                     {project.demo && (
-                      <a href={project.demo} className="project-link demo-link">
+                      <a
+                        href={project.demo}
+                        className="project-link demo-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         Live Demo
                       </a>
                     )}
@@ -201,15 +226,18 @@ export default function Projects() {
 
                     {/* Project Stats */}
                     <div className="project-stats">
-                      <div className="stats-grid">
-                        <div>
-                          <div className="stat-item">Team Project</div>
-                          <div className="stat-label">Collaborative</div>
-                        </div>
-                        <div>
-                          <div className="stat-item">Full-Stack</div>
-                          <div className="stat-label">End-to-End</div>
-                        </div>
+                      <div
+                        className="stats-grid"
+                        style={{
+                          gridTemplateColumns: `repeat(${project.stats.length}, 1fr)`,
+                        }}
+                      >
+                        {project.stats.map((stat) => (
+                          <div key={stat.label}>
+                            <div className="stat-item">{stat.label}</div>
+                            <div className="stat-label">{stat.sub}</div>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
@@ -261,19 +289,19 @@ export default function Projects() {
             <div className="skill-category">
               <h4 className="skill-name">Backend</h4>
               <p className="skill-description">
-                Node.js, Express, C#, .NET
-              </p>
-            </div>
-            <div className="skill-category">
-              <h4 className="skill-name">Database</h4>
-              <p className="skill-description">
-                PostgreSQL, Prisma ORM, MongoDB, SQL
+                Node.js, Express, PostgreSQL, Prisma ORM
               </p>
             </div>
             <div className="skill-category">
               <h4 className="skill-name">Integrations</h4>
               <p className="skill-description">
                 NextAuth.js, Google Gemini, Firebase, Twilio
+              </p>
+            </div>
+            <div className="skill-category">
+              <h4 className="skill-name">Languages</h4>
+              <p className="skill-description">
+                TypeScript, JavaScript, C#, Python
               </p>
             </div>
           </div>
