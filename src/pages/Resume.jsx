@@ -153,7 +153,7 @@ export default function Resume() {
           <span className="eyebrow">Resume</span>
           <h1>Parveen Maan</h1>
           <p className="resume-subtitle">
-            Computer Systems Technology Student &amp; Full-Stack Developer
+            Computer Systems Technology Graduate &amp; Full-Stack Developer
           </p>
           <div className="resume-actions">
             <a

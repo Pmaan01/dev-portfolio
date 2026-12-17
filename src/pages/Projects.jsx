@@ -121,7 +121,12 @@ export default function Projects() {
         <Reveal>
           <div className="projects-header">
             <span className="eyebrow">Selected Work</span>
-            <h1 className="projects-title">My Projects</h1>
+            <h1 className="display-heading">
+              <span className="display-heading-line">My</span>
+              <span className="display-heading-line display-heading-accent">
+                projects
+              </span>
+            </h1>
             <p className="projects-subtitle">
               Full-stack applications showcasing my development skills and
               problem-solving approach. Each project demonstrates different

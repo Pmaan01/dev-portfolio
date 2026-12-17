@@ -1,10 +1,28 @@
 import React, { Suspense, lazy } from "react";
 import { motion } from "framer-motion";
 import Reveal from "../components/Reveal";
-import TiltCard from "../components/TiltCard";
 import "./Home.css";
 
 const Hero3D = lazy(() => import("../components/Hero3D"));
+
+const skillCategories = [
+  {
+    name: "Frontend",
+    items: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS"],
+  },
+  {
+    name: "Backend & Data",
+    items: ["Node.js", "Express.js", "RESTful APIs", "PostgreSQL", "Prisma ORM", "MongoDB", "SQL"],
+  },
+  {
+    name: "Auth & Integrations",
+    items: ["NextAuth.js", "Google OAuth", "Firebase", "Google Gemini", "Google Maps API", "Twilio"],
+  },
+  {
+    name: "Tools & Platforms",
+    items: ["Git", "GitHub", "Vercel", "Visual Studio", "C#", "Python"],
+  },
+];
 
 export default function Home() {
   return (
@@ -16,84 +34,106 @@ export default function Home() {
 
       <div className="home-content">
         {/* Hero Section */}
-        <div className="hero-section">
-          <motion.div
-            className="hero-avatar"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="eyebrow">Full-Stack Developer</span>
+        <div className="hero-section hero-split">
+          <div className="hero-text-block">
+            <motion.div
+              className="hero-badge-row"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <img
+                src="/parveenmaan.jpg"
+                alt="Parveen Maan"
+                className="hero-avatar-badge"
+              />
+              <span className="eyebrow">Full-Stack Developer · Vancouver, BC</span>
+            </motion.div>
 
-            <img
-              src="/parveenmaan.jpg"
-              alt="Parveen Maan"
-              className="avatar-image"
+            <motion.h1
+              className="hero-display"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="hero-display-line">Hi, I'm</span>
+              <span className="hero-display-line hero-display-accent">
+                Parveen Maan
+              </span>
+            </motion.h1>
+
+            <motion.div
+              className="hero-divider"
+              initial={{ opacity: 0, scaleX: 0 }}
+              animate={{ opacity: 1, scaleX: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
             />
 
-            <h1 className="hero-title">
-              Hi, I'm <span className="hero-name">Parveen Maan</span>
-            </h1>
-            <p className="hero-subtitle">
-              Building thoughtful, full-stack web applications.
-            </p>
-            <p className="hero-description">
-              Computer Systems Technology Graduate, Vancouver Community College
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="action-buttons"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <a href="mailto:maanparveen47@gmail.com" className="btn-primary">
-              Get In Touch
-            </a>
-            <a
-              href="/ParveenMaan_Resume.pdf"
-              className="btn-secondary"
-              download="ParveenMaan_Resume.pdf"
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
-              Download Resume
-            </a>
-          </motion.div>
+              <p className="hero-subtitle">
+                Building thoughtful, full-stack web applications.
+              </p>
+              <p className="hero-description">
+                Computer Systems Technology Graduate, Vancouver Community
+                College
+              </p>
+            </motion.div>
 
-          <motion.div
-            className="contact-info"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-          >
-            <div className="contact-item">
-              <span>Vancouver, BC</span>
-            </div>
-          </motion.div>
-        </div>
+            <motion.div
+              className="action-buttons"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <a href="mailto:maanparveen47@gmail.com" className="btn-primary">
+                Get In Touch
+              </a>
+              <a
+                href="/ParveenMaan_Resume.pdf"
+                className="btn-secondary"
+                download="ParveenMaan_Resume.pdf"
+              >
+                Download Resume
+              </a>
+            </motion.div>
 
-        {/* Quick Stats */}
-        <div className="stats-grid">
-          {[
-            { number: "2+ Years", label: "Coding Experience" },
-            { number: "4 Projects", label: "Full-Stack Apps" },
-            { number: "Multiple", label: "Tech Stacks" },
-            { number: "Dev & Support", label: "Internship Roles" },
-          ].map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 0.08}>
-              <TiltCard className="stat-card" tiltStrength={8}>
-                <h3 className="stat-number">{stat.number}</h3>
-                <p className="stat-label">{stat.label}</p>
-              </TiltCard>
-            </Reveal>
-          ))}
+            <motion.div
+              className="hero-stat-strip"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.35 }}
+            >
+              {[
+                { number: "2+ Years", label: "Coding Experience" },
+                { number: "4 Projects", label: "Full-Stack Apps" },
+                { number: "Multiple", label: "Tech Stacks" },
+                { number: "Dev & Support", label: "Internship Roles" },
+              ].map((stat) => (
+                <div className="hero-stat" key={stat.label}>
+                  <span className="hero-stat-number">{stat.number}</span>
+                  <span className="hero-stat-label">{stat.label}</span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          <div className="hero-visual-spacer" aria-hidden="true" />
         </div>
 
         {/* About Section */}
         <Reveal>
           <div className="about-section">
-            <span className="eyebrow">About</span>
-            <h2 className="about-title">A bit about me</h2>
+            <div className="section-divider" />
+            <h2 className="display-heading">
+              <span className="display-heading-line">A bit</span>
+              <span className="display-heading-line display-heading-accent">
+                about me
+              </span>
+            </h2>
             <div className="about-grid">
               <div>
                 <p className="about-text">
@@ -126,79 +166,26 @@ export default function Home() {
         {/* Featured Skills */}
         <Reveal delay={0.1}>
           <div className="skills-section">
-            <span className="eyebrow">Toolbox</span>
-            <h2 className="skills-title">Technical Skills</h2>
-            <div className="skills-grid">
-              <div className="skills-category">
-                <h3 className="skills-category-title">Frontend</h3>
-                <div className="skills-tags">
-                  {[
-                    "Next.js",
-                    "React",
-                    "TypeScript",
-                    "JavaScript",
-                    "Tailwind CSS",
-                    "HTML",
-                    "CSS",
-                  ].map((skill) => (
-                    <span key={skill} className="skill-tag">
-                      {skill}
-                    </span>
-                  ))}
+            <div className="section-divider" />
+            <h2 className="display-heading">
+              <span className="display-heading-line">Technical</span>
+              <span className="display-heading-line display-heading-accent">
+                skills
+              </span>
+            </h2>
+            <div className="skills-wall">
+              {skillCategories.map((category) => (
+                <div className="skills-row" key={category.name}>
+                  <span className="skills-row-label">{category.name}</span>
+                  <div className="skills-row-tags">
+                    {category.items.map((skill) => (
+                      <span key={skill} className="skill-tag">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div className="skills-category">
-                <h3 className="skills-category-title">Backend &amp; Data</h3>
-                <div className="skills-tags">
-                  {[
-                    "Node.js",
-                    "Express.js",
-                    "RESTful APIs",
-                    "PostgreSQL",
-                    "Prisma ORM",
-                    "MongoDB",
-                    "SQL",
-                  ].map((skill) => (
-                    <span key={skill} className="skill-tag">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="skills-category">
-                <h3 className="skills-category-title">Auth &amp; Integrations</h3>
-                <div className="skills-tags">
-                  {[
-                    "NextAuth.js",
-                    "Google OAuth",
-                    "Firebase",
-                    "Google Gemini",
-                    "Google Maps API",
-                    "Twilio",
-                  ].map((skill) => (
-                    <span key={skill} className="skill-tag">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="skills-category">
-                <h3 className="skills-category-title">Tools &amp; Platforms</h3>
-                <div className="skills-tags">
-                  {[
-                    "Git",
-                    "GitHub",
-                    "Vercel",
-                    "Visual Studio",
-                    "C#",
-                    "Python",
-                  ].map((skill) => (
-                    <span key={skill} className="skill-tag">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </Reveal>
@@ -206,6 +193,7 @@ export default function Home() {
         {/* Quick Links */}
         <Reveal delay={0.1}>
           <div className="connect-section">
+            <div className="section-divider" />
             <h3 className="connect-title">Connect With Me</h3>
             <div className="social-links">
               <a

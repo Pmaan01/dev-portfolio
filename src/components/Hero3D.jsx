@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useRef } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, Grid, MeshDistortMaterial } from "@react-three/drei";
 import * as THREE from "three";
@@ -98,7 +98,7 @@ function Rig() {
   return null;
 }
 
-function Scene() {
+function Scene({ shiftX }) {
   return (
     <>
       <color attach="background" args={[BG]} />
@@ -107,8 +107,10 @@ function Scene() {
       <pointLight position={[4, 4, 4]} intensity={1.7} color={ACCENT_BRIGHT} />
       <pointLight position={[-5, -3, -4]} intensity={0.5} color="#6f8fff" />
       <Rig />
-      <MainShape />
-      <Satellites />
+      <group position={[shiftX, 0, 0]}>
+        <MainShape />
+        <Satellites />
+      </group>
       <Grid
         position={[0, -2.4, 0]}
         args={[20, 20]}
@@ -135,6 +137,14 @@ export default function Hero3D({ className = "" }) {
     [],
   );
 
+  const [shiftX, setShiftX] = useState(0);
+  useEffect(() => {
+    const update = () => setShiftX(window.innerWidth > 900 ? 1.7 : 0);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
   if (prefersReduced) return null;
 
   return (
@@ -145,7 +155,7 @@ export default function Hero3D({ className = "" }) {
         gl={{ antialias: true, alpha: true }}
       >
         <Suspense fallback={null}>
-          <Scene />
+          <Scene shiftX={shiftX} />
         </Suspense>
       </Canvas>
     </div>

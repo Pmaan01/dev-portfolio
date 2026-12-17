@@ -135,6 +135,35 @@ body::after {
   background: var(--accent);
 }
 
+.section-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin-bottom: 2.5rem;
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  color: var(--text-primary);
+  margin: 0 0 2.25rem;
+}
+
+.display-heading-line {
+  display: block;
+}
+
+.display-heading-accent {
+  background: linear-gradient(120deg, var(--accent-bright) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
