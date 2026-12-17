@@ -6,7 +6,7 @@ import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import Resume from "./pages/Resume";
 import Navbar from "./components/Navbar";
-import './Portfolio.css'; 
+import './styles/theme.css';
 function App() {
   return (
     <Router>
